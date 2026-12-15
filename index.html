@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MK Design Factory — Projekt ogrodzenia z wyceną</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f0f0e;--bg2:#161614;--ink:#efece4;--mut:#9c978b;--line:#2a2925;--ac:#c9a27a;--ac2:#e6cba8;--paper:#f4f1ea;--pink:#1a1917}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.w{max-width:1240px;margin:auto;padding:0 32px}
+.serif{font-family:'Instrument Serif',serif;font-weight:400}
+.mono{font:500 12px/1.4 'Geist Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 28px;background:var(--ac2);color:#14110c;font:600 16px Geist;border-radius:2px;transition:background .2s;box-shadow:0 10px 30px -10px rgba(230,203,168,.45)}
+.btn:hover{background:#f3dcbc}
+
+.btn.ghost{background:none;color:var(--ink);border:1px solid #6a665c;box-shadow:none}
+.btn.ghost:hover{border-color:var(--ac)}
+:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+
+/* NAV */
+nav{position:absolute;top:0;left:0;right:0;z-index:5}
+nav .w{display:flex;align-items:center;height:84px;gap:36px}
+.logo{font:500 15px Geist;letter-spacing:.18em;text-transform:uppercase;margin-right:auto}
+.logo b{color:var(--ac);font-weight:500}
+nav .links a{font-size:14px;color:#cfcabe;margin-left:28px}
+nav .links a:hover{color:#fff}
+nav .btn{min-height:42px;padding:0 18px;font-size:14px}
+@media(max-width:900px){nav .links{display:none}}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 72%}
+.hero:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(15,15,14,.6) 0%,rgba(15,15,14,.1) 28%,rgba(15,15,14,.55) 58%,rgba(15,15,14,.97) 100%),linear-gradient(90deg,rgba(15,15,14,.55),rgba(15,15,14,0) 60%)}
+.hero .w{position:relative;z-index:2;width:100%;padding-bottom:64px;display:grid;grid-template-columns:1.5fr 1fr;gap:48px;align-items:end}
+.hero h1{font-size:clamp(46px,7vw,96px);line-height:.95;letter-spacing:-.015em}
+.hero h1 em{color:var(--ac2)}
+.hero .side{background:rgba(15,15,14,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:28px 28px 26px;border:1px solid #ffffff14}
+.hero .side p{color:#d6d1c5;margin-bottom:26px;max-width:420px}
+.hero .price{display:flex;align-items:baseline;gap:14px;margin-bottom:22px;border-top:1px solid #ffffff2a;padding-top:18px}
+.hero .price .serif{font-size:54px;line-height:1}
+.hero .price .mono{color:#cfcabe}
+.hero .why{font-size:13px;color:#bdb7aa;margin:-8px 0 22px;max-width:420px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+@media(max-width:900px){.hero .w{grid-template-columns:1fr}}
+
+/* SECTION BASE */
+section{padding:128px 0}
+.head{display:grid;grid-template-columns:200px 1fr;gap:32px;margin-bottom:64px}
+.head h2{font-size:clamp(36px,4.6vw,62px);line-height:1.02;letter-spacing:-.01em;max-width:860px}
+.head h2 em{color:var(--ac2)}
+.head p.lead{grid-column:2;color:var(--mut);max-width:620px;margin-top:-12px}
+@media(max-width:800px){.head{grid-template-columns:1fr}.head p.lead{grid-column:1}}
+
+/* PROBLEM -> ANSWER */
+.shift{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:0}
+.shift .w{display:grid;grid-template-columns:1fr 1fr}
+.shift div.c{padding:56px 40px 56px 0}
+.shift div.c+div.c{border-left:1px solid var(--line);padding-left:40px}
+.shift h3{font-size:34px;line-height:1.1;margin:12px 0 12px}
+.shift p{color:var(--mut)}
+.shift .c:last-child h3{color:var(--ac2)}
+@media(max-width:800px){.shift .w{grid-template-columns:1fr}.shift div.c+div.c{border-left:0;border-top:1px solid var(--line);padding-left:0}}
+
+/* DELIVERABLE: document spread */
+.doc{display:grid;grid-template-columns:1.25fr 1fr;gap:0;background:var(--paper);color:#1c1b18;border-radius:3px;box-shadow:0 40px 80px -30px #000;overflow:hidden}
+.doc .l img{height:100%;object-fit:cover}
+.doc .r{padding:34px 36px;display:flex;flex-direction:column}
+.doc .r .mono{color:#7d776a}
+.doc .r h4{font:400 32px/1.1 'Instrument Serif';margin:6px 0 20px}
+.doc table{width:100%;border-collapse:collapse;font:400 14px Geist}
+.doc td{padding:9px 0;border-bottom:1px solid #dcd6c8}
+.doc td.n{font-family:'Geist Mono';font-size:13px;text-align:right;color:#4b473f;white-space:nowrap}
+.doc tfoot td{border:0;padding-top:16px;font-weight:600}
+.doc tfoot td.n{font:400 30px 'Instrument Serif';color:#1c1b18}
+.doc .fine{font-size:12px;color:#7d776a;margin-top:auto;padding-top:18px}
+.doc .stamp{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.doc .stamp span{font:500 11px 'Geist Mono';letter-spacing:.08em;text-transform:uppercase;border:1px solid #c8c0ae;padding:5px 8px;color:#4b473f}
+@media(max-width:900px){.doc{grid-template-columns:1fr}}
+.incl{display:grid;grid-template-columns:repeat(5,1fr);margin-top:56px;border-top:1px solid var(--line)}
+.incl div{padding:22px 20px 0 0}
+.incl b{display:block;font:400 24px 'Instrument Serif';color:var(--ink);margin:6px 0 4px}
+.incl p{font-size:14px;color:var(--mut)}
+@media(max-width:900px){.incl{grid-template-columns:1fr 1fr;gap:12px}}
+
+/* BEFORE/AFTER */
+.ba{position:relative;aspect-ratio:990/505;overflow:hidden;border-radius:3px;user-select:none;cursor:ew-resize}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba .top{clip-path:inset(0 0 0 50%)}
+.ba .handle{position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--ac2);transform:translateX(-1px)}
+.ba .handle:after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:var(--ac);color:#17130e;display:grid;place-items:center;font-size:18px}
+.ba .t{position:absolute;top:16px;font:500 11px 'Geist Mono';letter-spacing:.14em;background:#0f0f0ecc;padding:6px 10px}
+.ba .t.a{left:16px}.ba .t.b{right:16px;color:var(--ac2)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize}
+
+/* STEPS */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);counter-reset:s}
+.steps li{list-style:none;padding:28px 28px 0 0;border-top:1px solid var(--line);position:relative}
+.steps li:before{counter-increment:s;content:"0" counter(s);font:500 12px 'Geist Mono';color:var(--ac);letter-spacing:.1em}
+.steps h3{font:400 30px/1.1 'Instrument Serif';margin:14px 0 10px}
+.steps p{color:var(--mut);font-size:15px}
+.steps .d{font:500 12px 'Geist Mono';color:#cfcabe;margin-top:14px;letter-spacing:.06em}
+@media(max-width:900px){.steps{grid-template-columns:1fr 1fr;gap:28px}}
+
+/* GALLERY */
+.gal{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:140px;gap:14px}
+.gal figure{position:relative;overflow:hidden;border-radius:2px}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.gal figure:hover img{transform:scale(1.03)}
+.gal figcaption{position:absolute;left:14px;bottom:12px;font:500 11px 'Geist Mono';letter-spacing:.12em;text-transform:uppercase;background:#0f0f0ecc;padding:5px 9px}
+.g1{grid-column:span 7;grid-row:span 3}.g2{grid-column:span 5;grid-row:span 2}.g3{grid-column:span 5;grid-row:span 2}.g4{grid-column:span 7;grid-row:span 2}.g5{grid-column:span 4;grid-row:span 2}.g6{grid-column:span 8;grid-row:span 2}
+@media(max-width:800px){.gal{grid-auto-rows:110px}.gal figure{grid-column:span 12!important;grid-row:span 2!important}}
+
+/* MORE: containers + configurator */
+.more{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:var(--bg2);border:1px solid var(--line);padding:40px;display:flex;flex-direction:column;min-height:360px;position:relative;overflow:hidden}
+.card h3{font:400 40px/1.05 'Instrument Serif';margin:12px 0 14px;max-width:420px}
+.card p{color:var(--mut);max-width:420px;margin-bottom:24px}
+.card .btn{margin-top:auto;align-self:flex-start}
+.card.img{background:url(img/c5.jpg) right center/auto 100% no-repeat,#f2f2f0;color:#1c1b18;border:0}
+.card.img p{color:#57534a}.card.img .mono{color:#7d776a}
+.card.img .btn.ghost{color:#1c1b18;border-color:#1c1b18}
+@media(max-width:900px){.more{grid-template-columns:1fr}.card.img{background-size:cover;background-blend-mode:normal}}
+
+/* QUOTES */
+.quotes{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:14px}
+.quotes figure{border-top:1px solid var(--ac);padding:24px 24px 0 0}
+.quotes blockquote{font-size:24px;line-height:1.25;color:#d9d3c6;margin-bottom:16px}
+.quotes figure:first-child blockquote{font-size:32px}
+@media(max-width:900px){.quotes{grid-template-columns:1fr}}
+/* ABOUT */
+.about{display:grid;grid-template-columns:1fr 1.3fr;gap:64px;align-items:center}
+.about blockquote{font:400 clamp(30px,3.4vw,46px)/1.15 'Instrument Serif'}
+.about blockquote em{color:var(--ac2)}
+.about p{color:var(--mut);margin-top:18px}
+.about .sig{margin-top:28px;display:flex;gap:16px;align-items:center}
+.about .sig .av{width:88px;height:88px;border-radius:50%;background:#2a2925;display:grid;place-items:center;font:400 22px 'Instrument Serif';color:var(--ac2)}
+@media(max-width:900px){.about{grid-template-columns:1fr}}
+
+/* FAQ */
+.faq details{border-top:1px solid var(--line);padding:22px 0}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;font:400 26px/1.2 'Instrument Serif'}
+.faq summary:after{content:"+";color:var(--ac);font-family:Geist}
+.faq details[open] summary:after{content:"–"}
+.faq p{color:var(--mut);max-width:760px;margin-top:12px}
+
+/* CONTACT */
+.contact{background:var(--bg2);border-top:1px solid var(--line)}
+.contact .w{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.contact h2{font-size:clamp(40px,5vw,72px);line-height:1}
+.contact h2 em{color:var(--ac2)}
+form{display:grid;gap:14px}
+label{font:500 12px 'Geist Mono';letter-spacing:.1em;text-transform:uppercase;color:var(--mut);display:grid;gap:8px}
+input,textarea,select{font:400 16px Geist;color:var(--ink);background:var(--bg);border:1px solid #34322d;padding:14px;border-radius:2px;width:100%}
+input:focus,textarea:focus{border-color:var(--ac);outline:none}
+.drop{border:1px dashed #4a4740;padding:22px;text-align:center;color:var(--mut);font-size:14px}
+@media(max-width:900px){.contact .w{grid-template-columns:1fr}}
+footer{padding:36px 0;font-size:13px;color:var(--mut)}
+footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+/* SOCIAL BOARD */
+.social{background:#0a0a09;border-top:1px solid var(--line)}
+.sb{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}
+.post{width:380px;aspect-ratio:4/5;position:relative;overflow:hidden;background:var(--bg);border:1px solid var(--line)}
+.post img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.post .ov{position:absolute;inset:0;background:linear-gradient(180deg,#0f0f0e00 40%,#0f0f0ef0 100%)}
+.post .tx{position:absolute;left:24px;right:24px;bottom:24px}
+.post .tx .serif{font-size:36px;line-height:1}
+.post .tx .mono{color:var(--ac2);margin-bottom:10px}
+.post.ba2 .half{position:absolute;left:0;right:0;height:50%;overflow:hidden}
+.post.ba2 .half img{position:absolute;height:100%}
+.post.ba2 .half:nth-child(2){top:50%;border-top:2px solid var(--ac)}
+.post.ba2 .lab{position:absolute;left:14px;top:14px;z-index:2;font:500 11px 'Geist Mono';letter-spacing:.14em;background:#0f0f0ecc;padding:5px 9px}
+.post.ba2 .lab.g{color:var(--ac2)}
+.story{width:230px;aspect-ratio:9/16;position:relative;overflow:hidden;border:1px solid var(--line);background:var(--paper);color:#1c1b18;padding:22px;display:flex;flex-direction:column}
+.story .serif{font-size:30px;line-height:1;margin:10px 0 14px}
+.story li{list-style:none;font-size:13px;padding:7px 0;border-bottom:1px solid #dcd6c8;display:flex;justify-content:space-between}
+.story .p{margin-top:auto;font:400 44px 'Instrument Serif'}
+.story .cta{background:#1c1b18;color:var(--paper);text-align:center;padding:11px;font:600 13px Geist;margin-top:10px}
+.cover{width:100%;max-width:820px;aspect-ratio:820/312;position:relative;overflow:hidden;border:1px solid var(--line)}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 65%}
+.cover .ov{position:absolute;inset:0;background:linear-gradient(90deg,#0f0f0ef2 0%,#0f0f0e99 45%,#0f0f0e00 75%)}
+.cover .tx{position:absolute;left:40px;top:50%;transform:translateY(-50%);max-width:420px}
+.cover .serif{font-size:42px;line-height:1}
+.cover .serif em{color:var(--ac2)}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+@media(max-width:640px){
+ body{font-size:17px}.w{padding:0 20px}section{padding:80px 0}
+ .hero h1{font-size:46px}.hero .w{padding-bottom:40px;gap:24px}
+ .doc .r{padding:24px 20px}.doc table{font-size:15px}
+ .incl{grid-template-columns:1fr}.steps{grid-template-columns:1fr}
+ .ctas .btn{width:100%;justify-content:center}
+ .post,.story{width:100%}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+
+<nav><div class="w"><a class="logo" href="#">MK <b>Design</b> Factory</a>
+<div class="links"><a href="#co">Co dostajesz</a><a href="#jak">Jak to działa</a><a href="#realizacje">Realizacje</a><a href="#faq">Pytania</a></div>
+<a class="btn" href="#kontakt">Zamów projekt</a></div></nav>
+
+<header class="hero">
+<img src="img/c3.jpg" alt="Projekt ogrodzenia betonowego z furtką i bramą, nowoczesny dom">
+<div class="w">
+<h1 class="serif">Projekt ogrodzenia,<br>z którym <em>wiesz,<br>ile zapłacisz.</em></h1>
+<div class="side">
+<p>Model 3D na zdjęciu Twojej działki, rysunki z wymiarami, lista materiałów i wycena z aktualnymi cenami ze sklepów. Z tym idziesz do wykonawców i porównujesz oferty.</p>
+<div class="price"><span class="serif">350 zł</span><span class="mono">cały projekt · bez dopłat</span></div>
+<p class="why">Dlaczego tak tanio? Bo to projekt koncepcyjny ogrodzenia, nie budowlany. Pokazuje, co zbudować i ile to kosztuje, bez dokumentów do urzędu.</p>
+<div class="ctas"><a class="btn" href="#kontakt">Wyślij zdjęcie działki →</a><a class="btn ghost" href="#co">Zobacz, co dostaniesz</a></div>
+</div></div></header>
+
+<section class="shift"><div class="w">
+<div class="c"><span class="mono">Sama wizualizacja</span><h3 class="serif">Ładny obrazek. I tyle.</h3><p>Dziś zrobisz go sam w aplikacji. Nie powie Ci jednak, ile bloczków kupić, ile to kosztuje ani czy wykonawca nie zawyża ceny.</p></div>
+<div class="c"><span class="mono">Projekt MK Design Factory</span><h3 class="serif">Plan, liczby i argument w rozmowie z wykonawcą.</h3><p>Dostajesz konkretny projekt Twojego ogrodzenia: co, ile i za ile. Wykonawcy wyceniają to samo, więc ich oferty da się wreszcie porównać.</p></div>
+</div></section>
+
+<section id="co"><div class="w">
+<div class="head"><span class="mono">01 — Co dostajesz</span><h2 class="serif">Jeden plik PDF. <em>Wszystko,</em> czego potrzebujesz przed budową.</h2><p class="lead">Poniżej przykładowa strona z projektu. Liczby w tabeli to makieta. W Twoim projekcie będą policzone dla Twojej działki.</p></div>
+<div class="doc">
+<div class="l"><img src="img/c0.jpg" alt="Wizualizacja ogrodzenia z bramą przesuwną"></div>
+<div class="r">
+<span class="mono">Projekt nr 0341 · Ogrodzenie frontowe · 32 mb</span>
+<h4>Zestawienie materiałów i wycena</h4>
+<table>
+<tr><td>Słupek aluminiowy 80×80, antracyt</td><td class="n">18 szt.</td></tr>
+<tr><td>Przęsło sztachetowe pionowe, h 160</td><td class="n">14 szt.</td></tr>
+<tr><td>Brama przesuwna 4,5 m + napęd</td><td class="n">1 kpl.</td></tr>
+<tr><td>Furtka 1,0 m z elektrozaczepem</td><td class="n">1 szt.</td></tr>
+<tr><td>Fundament / beton C20/25</td><td class="n">2,4 m³</td></tr>
+<tr><td>Robocizna (orientacyjnie, rynek lokalny)</td><td class="n">— zł</td></tr>
+<tfoot><tr><td>Szacunek całości</td><td class="n">— zł</td></tr></tfoot>
+</table>
+<div class="stamp"><span>Ceny z 3 sklepów</span><span>Rzuty z wymiarami</span><span>Ważne 30 dni</span></div>
+<p class="fine">Wycena orientacyjna, oparta na cenach ze sklepów z dnia sporządzenia. To projekt koncepcyjny ogrodzenia, nie projekt budowlany.</p>
+</div></div>
+<div class="incl">
+<div><span class="mono">Widok</span><b>Wizualizacja</b><p>Ogrodzenie wstawione w zdjęcie Twojej działki.</p></div>
+<div><span class="mono">Rysunki</span><b>Dokumentacja</b><p>Rzuty, widoki i wymiary dla wykonawcy.</p></div>
+<div><span class="mono">Lista</span><b>Materiałówka</b><p>Co i ile kupić, sztuka po sztuce.</p></div>
+<div><span class="mono">Ceny</span><b>Porównanie sklepów</b><p>Aktualne ceny materiałów w okolicy.</p></div>
+<div><span class="mono">Suma</span><b>Wycena</b><p>Materiał i robocizna w jednym miejscu.</p></div>
+</div>
+</div></section>
+
+<section style="padding-top:0"><div class="w">
+<div class="head"><span class="mono">02 — Przed i po</span><h2 class="serif">Od zdjęcia działki do <em>gotowego projektu.</em></h2><p class="lead">Przesuń suwak. Po lewej zdjęcie, które przysłał klient, po prawej jego ogrodzenie z projektu.</p></div>
+<div class="ba" id="ba"><img src="img/przed.jpg" alt="Działka przed"><img class="top" src="img/po.jpg" alt="Projekt ogrodzenia"><span class="handle"></span><span class="t a">PRZED</span><span class="t b">PROJEKT</span><input type="range" min="0" max="100" value="50" aria-label="Porównaj przed i po"></div>
+</div></section>
+
+<section id="jak" style="padding-top:0"><div class="w">
+<div class="head"><span class="mono">03 — Jak to działa</span><h2 class="serif">Cztery kroki. Ty robisz <em>tylko pierwszy.</em></h2></div>
+<ol class="steps">
+<li><h3>Zdjęcia i wymiary</h3><p>Wysyłasz zdjęcia działki od ulicy, długość ogrodzenia i to, co Ci się podoba.</p><div class="d">5 minut</div></li>
+<li><h3>Projekt w 3D</h3><p>Modeluję ogrodzenie, bramę i furtkę na Twojej działce. Poprawki w cenie.</p><div class="d">ok. 2–4 dni robocze</div></li>
+<li><h3>Materiały i ceny</h3><p>Liczę materiały i sprawdzam ich ceny w sklepach w Twojej okolicy.</p><div class="d">w cenie projektu</div></li>
+<li><h3>Gotowy PDF</h3><p>Dostajesz projekt i wysyłasz go wykonawcom. Każdy wycenia to samo.</p><div class="d">350 zł · płatność po akceptacji</div></li>
+</ol>
+</div></section>
+
+<section id="realizacje" style="padding-top:0"><div class="w">
+<div class="head"><span class="mono">04 — Realizacje</span><h2 class="serif">Każde ogrodzenie <em>wymodelowane</em> od zera.</h2></div>
+<div class="gal">
+<figure class="g1"><img src="img/c0.jpg" alt=""><figcaption>Sztachety aluminiowe · brama przesuwna</figcaption></figure>
+<figure class="g2"><img src="img/c1.jpg" alt=""><figcaption>Bloczek łupany + panele</figcaption></figure>
+<figure class="g3"><img src="img/c4.jpg" alt=""><figcaption>Brama ażurowa · wzór liściasty</figcaption></figure>
+<figure class="g4"><img src="img/c2.jpg" alt=""><figcaption>Ogrodzenie działki · 120 mb</figcaption></figure>
+<figure class="g5"><img src="img/po.jpg" alt=""><figcaption>Beton architektoniczny</figcaption></figure>
+<figure class="g6"><img src="img/c3.jpg" style="object-position:center 70%" alt=""><figcaption>Mur betonowy + furtka stalowa</figcaption></figure>
+</div>
+</div></section>
+
+<section style="padding-top:0"><div class="w">
+<div class="head"><span class="mono">05 — Opinie</span><h2 class="serif">Co mówią <em>klienci.</em></h2><p class="lead">[DO UZUPEŁNIENIA: 3 prawdziwe opinie od klientów, z imieniem i miejscowością. Nie wymyślamy ich.]</p></div>
+<div class="quotes">
+<figure><blockquote class="serif">„Miejsce na prawdziwą opinię klienta, najlepiej z konkretem: ile zaoszczędził albo co zyskał w rozmowie z wykonawcą.”</blockquote><figcaption class="mono">Imię · miejscowość · rodzaj ogrodzenia</figcaption></figure>
+<figure><blockquote class="serif">„Druga opinia. Krótka, jednym zdaniem.”</blockquote><figcaption class="mono">Imię · miejscowość</figcaption></figure>
+<figure><blockquote class="serif">„Trzecia opinia, np. od firmy wykonawczej.”</blockquote><figcaption class="mono">Firma · miasto</figcaption></figure>
+</div></div></section>
+
+<section style="padding-top:0"><div class="w">
+<div class="more">
+<div class="card"><span class="mono">Nie wiesz, czego chcesz? · Konfigurator</span><h3 class="serif">Złóż ogrodzenie sam, w 3D, w przeglądarce.</h3><p>Wybierz słupki, wypełnienie, bramę i kolor. Zobaczysz efekt od razu. Gdy Ci się spodoba, zamieniam go w pełny projekt z wyceną.</p><a class="btn ghost" href="#">Otwórz konfigurator →</a></div>
+<div class="card img"><span class="mono">Także</span><h3 class="serif">Kontenery, pergole, baseny.</h3><p>Ten sam model: projekt, materiały, koszt. Zanim cokolwiek zamówisz.</p><a class="btn ghost" href="#kontakt">Zapytaj o projekt</a></div>
+</div>
+</div></section>
+
+<section style="padding-top:0"><div class="w about">
+<div><span class="mono">06 — Kto to robi</span>
+<div class="sig"><div class="av" title="Tu Twoje zdjęcie">MK</div><div><b style="font-weight:500">Michał Kowalczyk</b><div class="mono" style="margin-top:4px">Projektant · 3ds Max · AutoCAD</div></div></div></div>
+<div><blockquote class="serif">„Pracuję sam. Rozmawiasz <em>z osobą, która rysuje</em> Twój projekt, a nie z działem obsługi.”</blockquote>
+<p>Od trzech lat projektuję i wizualizuję ogrodzenia, pergole, baseny i kontenery dla klientów prywatnych i firm. Każdy projekt modeluję od zera, pod konkretną działkę.</p></div>
+</div></section>
+
+<section id="faq" class="faq" style="padding-top:0"><div class="w">
+<div class="head"><span class="mono">07 — Pytania</span><h2 class="serif">Zanim zapytasz.</h2></div>
+<details open><summary>Czy to jest projekt budowlany?</summary><p>Nie. To projekt koncepcyjny ogrodzenia: wygląd, wymiary, materiały i koszty. Jeśli Twoje ogrodzenie wymaga zgłoszenia w urzędzie, podpowiem, gdzie się z tym zwrócić.</p></details>
+<details><summary>Skąd biorą się ceny w wycenie?</summary><p>Ceny materiałów sprawdzam w sklepach budowlanych w Twojej okolicy w dniu przygotowania projektu. Robociznę podaję orientacyjnie. Wycena jest ważna 30 dni, bo ceny się zmieniają.</p></details>
+<details><summary>Czego potrzebujesz ode mnie?</summary><p>Kilku zdjęć działki od strony ulicy, długości ogrodzenia (choćby przybliżonej) i informacji, co Ci się podoba. Resztę ustalimy w wiadomościach.</p></details>
+<details><summary>Co, jeśli projekt mi się nie spodoba?</summary><p>Poprawki są w cenie. Płacisz, gdy zaakceptujesz projekt.</p></details>
+</div></section>
+
+<section id="kontakt" class="contact"><div class="w">
+<div><span class="mono">Kontakt</span><h2 class="serif" style="margin-top:14px">Wyślij zdjęcie działki.<br><em>Resztą zajmę się ja.</em></h2><p style="color:var(--mut);margin-top:22px;max-width:420px">Odpowiadam w ciągu jednego dnia roboczego. Możesz też napisać na Messengerze lub Instagramie.</p></div>
+<form onsubmit="return false">
+<label>Imię<input autocomplete="name"></label>
+<label>Telefon lub e-mail<input></label>
+<label>Co planujesz?<select><option>Ogrodzenie</option><option>Pergola</option><option>Kontener / dom modułowy</option><option>Basen</option><option>Inne</option></select></label>
+<label>Długość ogrodzenia (ok.)<input placeholder="np. 30 m"></label>
+<div class="drop">Przeciągnij tu zdjęcia działki</div>
+<label style="display:flex;gap:10px;align-items:flex-start;text-transform:none;letter-spacing:0;font:400 13px Geist"><input type="checkbox" style="width:18px;height:18px;margin-top:2px;flex:none"> Zgadzam się na przetwarzanie moich danych w celu przygotowania odpowiedzi. Szczegóły w polityce prywatności.</label>
+<button class="btn" style="border:0;cursor:pointer;justify-content:center">Wyślij zdjęcia i zapytaj o termin →</button>
+</form></div></section>
+<footer><div class="w"><span>© 2026 MK Design Factory · Michał Kowalczyk</span><span>mkdesignfactory.pl</span></div></footer>
+
+<!-- ========== SOCIAL BOARD (nie wchodzi na stronę) ========== -->
+<section class="social"><div class="w">
+<div class="head"><span class="mono">Plansza · social</span><h2 class="serif">Ten sam styl <em>na Facebooku i Instagramie.</em></h2><p class="lead">Szablony postów: przed i po, materiałówka w stories, okładka strony FB.</p></div>
+<div class="sb">
+<div class="post ba2"><div class="half"><span class="lab">PRZED</span><img src="img/przed.jpg" alt=""></div><div class="half"><span class="lab g">PROJEKT · 350 ZŁ</span><img src="img/po.jpg" alt=""></div></div>
+<div class="post"><img src="img/c3.jpg" alt=""><div class="ov"></div><div class="tx"><div class="mono">Projekt ogrodzenia</div><div class="serif">Wiesz, ile zapłacisz,<br>zanim przyjdzie wykonawca.</div></div></div>
+<div class="story"><span class="mono" style="color:#7d776a">Co jest w projekcie?</span><div class="serif">Twoje ogrodzenie w liczbach.</div><ul><li>Wizualizacja<span>✓</span></li><li>Rysunki z wymiarami<span>✓</span></li><li>Materiałówka<span>✓</span></li><li>Ceny ze sklepów<span>✓</span></li><li>Wycena całości<span>✓</span></li></ul><div class="p">350 zł</div><div class="cta">Napisz „PROJEKT” w DM</div></div>
+</div>
+<div style="margin-top:28px"><div class="cover"><img src="img/c0.jpg" alt=""><div class="ov"></div><div class="tx"><div class="mono" style="color:var(--ac2);margin-bottom:10px">MK Design Factory</div><div class="serif">Projekt ogrodzenia<br><em>z wyceną.</em> 350 zł</div></div></div><p class="note">Okładka strony na Facebooku · 820×312</p></div>
+</div></section>
+
+<script>
+const ba=document.getElementById('ba'),r=ba.querySelector('input'),t=ba.querySelector('.top'),h=ba.querySelector('.handle');
+r.oninput=()=>{t.style.clipPath=`inset(0 0 0 ${r.value}%)`;h.style.left=r.value+'%'};
+</script>
+</body></html>
