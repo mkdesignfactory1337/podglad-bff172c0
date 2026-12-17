@@ -44,8 +44,8 @@
 
   // ===== podświetlanie słów w manifeście =====
   const st = $('[data-words]');
-  st.innerHTML = st.textContent.trim().split(/\s+/).map(w => `<span class="w">${w}</span>`).join(' ');
-  const words = $$('.w', st);
+  if (st) st.innerHTML = st.textContent.trim().split(/\s+/).map(w => `<span class="w">${w}</span>`).join(' ');
+  const words = st ? $$('.w', st) : [];
 
   // ===== rozdziały oferty (sticky) =====
   const chapIO = new IntersectionObserver(es => es.forEach(e => {
@@ -74,7 +74,7 @@
       const p = (r.top + r.height / 2 - vh / 2) / vh;
       img.style.transform = `translate3d(0,${(-p * k * 100).toFixed(2)}%,0)`;
     });
-    if (!reduce) {
+    if (!reduce && st) {
       const r = st.getBoundingClientRect();
       const prog = Math.min(1, Math.max(0, (vh * .85 - r.top) / (r.height + vh * .35)));
       const n = Math.round(prog * words.length);
@@ -90,11 +90,13 @@
   addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); frame();
 
   // ===== portfolio: filtry + lightbox =====
-  const grid = $('#grid'), tiles = $$('.tile', grid);
+  const grid = $('#grid'), tiles = $$('.tile', grid), moreBtn = $('#moreBtn');
+  moreBtn.addEventListener('click', () => { grid.classList.add('showall'); moreBtn.parentElement.hidden = true; $$('.tile.more', grid).forEach(t => { t.classList.add('in'); if (!reduce) t.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 600, easing: 'cubic-bezier(.2,.7,.1,1)' }); }); });
   $$('.filters button').forEach(b => b.addEventListener('click', () => {
     $$('.filters button').forEach(x => x.setAttribute('aria-pressed', x === b));
     const f = b.dataset.f;
     grid.classList.toggle('filtered', f !== 'all');
+    moreBtn.parentElement.hidden = f !== 'all' || grid.classList.contains('showall');
     tiles.forEach(t => {
       const show = f === 'all' || t.dataset.cat.split(' ').includes(f);
       t.classList.toggle('out', !show);
@@ -102,7 +104,7 @@
     });
   }));
   const lb = $('#lb'), lbImg = $('#lbImg'); let cur = 0, opener = null;
-  const vis = () => tiles.filter(t => !t.classList.contains('out'));
+  const vis = () => tiles.filter(t => t.offsetParent !== null);
   const show = i => {
     const v = vis(); cur = (i + v.length) % v.length; const t = v[cur];
     lbImg.classList.add('swap');
